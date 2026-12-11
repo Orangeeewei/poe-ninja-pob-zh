@@ -11,10 +11,11 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 60   # 預設 6 小時;CDN 卡住時不要整天佔著
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: '22'
 
@@ -38,6 +39,7 @@ jobs:
           # gen-config.mjs = 單一事實來源:表清單來自 relevance.mjs、每表 string 欄由 schema
           # 動態推導、過濾掉當前 patch bundle 不存在的表;schema 自動從 SCHEMA_URL 下載。
           # → 未來新增欄位/改 patch 都自動跟上,不再有「兩處 heredoc 漂移」的問題。
+          # CDN 間歇回 403 時由 fix-cdn.mjs 注入的逐檔重試處理(見該檔說明)。
           node gen-config.mjs
           node node_modules/pathofexile-dat/dist/cli/run.js
 
@@ -78,6 +80,7 @@ jobs:
       #    gen-config --all 會強制重抓 schema(舊 schema 對新 patch 會讓匯出中止)。
       - name: 稽核未對接的中文欄位(寫報告)
         continue-on-error: true
+        timeout-minutes: 20
         working-directory: tools/data-export
         env:
           PATCH: ${{ steps.patch.outputs.version }}
