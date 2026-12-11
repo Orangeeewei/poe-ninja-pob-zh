@@ -163,6 +163,9 @@ function sweepClientStringsByIdPrefix(map) {
 const ui = {};
 for (const { table, columns } of entriesFor('ui')) sweepTable(ui, table, columns);
 sweepClientStringsByIdPrefix(ui);
+// 1.0 新表:精髓「物品類型限制」前綴的官方全文(Weapons→武器、Mace→鈍器、Focus or Wand→法器或法杖)。
+// 單一類別多半已由上面的表提供(Shield→盾 等不變),這裡主要補整串組合與 1.0 新增的類別;放在 ClientStrings 之後,只補不覆蓋。
+sweepTable(ui, 'EssenceTargetItemCategories', ['Text']);
 // ⚠️ ClientStrings(遊戲介面字串大表)仍不進 uiAuto:含大量泛用英文字 + 噪音,
 //    整節點比對也會在 poe.ninja 亂翻。其「長句」走 build-descriptions 自動規則(安全)。
 // 參照對挖掘:欄位掃描之後才跑(欄位來源為準,挖掘只補新 key);ui + desc 路由表都挖。
