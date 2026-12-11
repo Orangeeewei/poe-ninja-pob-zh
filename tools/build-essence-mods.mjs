@@ -79,11 +79,16 @@ async function main() {
     }
   }
   const existing = JSON.parse(await readFile(OUT, 'utf8'));
+  // 合併而非覆寫:poe2db 的 /tw/ 有時暫時是英文(2026-12-11 1.0 上線當天 /tw/Essence 與 /us/ 一模一樣),
+  // 整個覆寫會把既有 257 句清成 0。新抓到的優先,抓不到的沿用舊值(本資料只當模板落空時的後備)。
+  const merged = { ...(existing.essenceMods || {}), ...mods };
   const sorted = {};
-  for (const k of Object.keys(mods).sort()) sorted[k] = mods[k];
+  for (const k of Object.keys(merged).sort()) sorted[k] = merged[k];
   existing.essenceMods = sorted;
   await writeFile(OUT, JSON.stringify(existing, null, 2), 'utf8');
-  console.log(`精髓詞綴(poe2db):${Object.keys(en).length} 個精髓,配對 ${Object.keys(sorted).length} 句(略過行數不符 ${skipped})-> dict.json (essenceMods)`);
+  const got = Object.keys(mods).length;
+  if (!got) console.warn('精髓詞綴(poe2db):⚠ 這次一句都沒配到(/tw/ 頁可能還沒翻譯),沿用既有資料');
+  console.log(`精髓詞綴(poe2db):${Object.keys(en).length} 個精髓,本次配對 ${got} 句(略過行數不符 ${skipped}),合併後 ${Object.keys(sorted).length} 句 -> dict.json (essenceMods)`);
 }
 
 main().catch((e) => { console.error(e); process.exit(1); });
