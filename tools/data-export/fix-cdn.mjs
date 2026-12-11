@@ -9,7 +9,10 @@ for (const f of fs.readdirSync(dist, { recursive: true })) {
   if (!f.endsWith('.js')) continue;
   const p = `${dist}/${f}`;
   const src = fs.readFileSync(p, 'utf8');
-  const out = src.replace(/([\w.]+)\??\.startsWith\('\/?4\.'\)/g, (_, x) => { hits++; return `/^\\/?(?!3\\.)\\d/.test(${x})`; });
+  const out = src
+    .replace(/([\w.]+)\??\.startsWith\('\/?4\.'\)/g, (_, x) => { hits++; return `/^\\/?(?!3\\.)\\d/.test(${x})`; })
+    // CDN 失敗時上游只印「Failed to fetch」,補上 HTTP 狀態碼方便判斷是 404(版本還沒上)還是暫時錯誤
+    .replace('console.error(`Failed to fetch ${name} from CDN.`)', () => { hits++; return 'console.error(`Failed to fetch ${name} from CDN (HTTP ${response.status}).`)'; });
   if (out !== src) fs.writeFileSync(p, out);
 }
-console.log(`fix-cdn: 改了 ${hits} 處 PoE2 版號判斷`);
+console.log(`fix-cdn: 改了 ${hits} 處(PoE2 版號判斷、CDN 錯誤訊息)`);

@@ -12,9 +12,9 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: '22'
 
@@ -38,8 +38,16 @@ jobs:
           # gen-config.mjs = 單一事實來源:表清單來自 relevance.mjs、每表 string 欄由 schema
           # 動態推導、過濾掉當前 patch bundle 不存在的表;schema 自動從 SCHEMA_URL 下載。
           # → 未來新增欄位/改 patch 都自動跟上,不再有「兩處 heredoc 漂移」的問題。
-          node gen-config.mjs
-          node node_modules/pathofexile-dat/dist/cli/run.js
+          # CDN 偶爾對單一檔案回非 200(2026-12-11 1.0.0.1 上線後 _.index.bin 失敗,
+          # 稍後重抓就正常)→ 最多試 3 次,間隔 2 分鐘;已抓到的檔案留在 .cache 不重抓。
+          for i in 1 2 3; do
+            if node gen-config.mjs && node node_modules/pathofexile-dat/dist/cli/run.js; then
+              exit 0
+            fi
+            echo "::warning::第 $i 次匯出失敗(CDN),120 秒後重試"
+            [[ $i -lt 3 ]] && sleep 120
+          done
+          exit 1
 
       # 4) 重建名稱字典:POEDB 爬蟲(技能/職業/傳奇)→ 再合併資料匯出(通貨/底材/天賦)
       - name: 重建名稱字典
