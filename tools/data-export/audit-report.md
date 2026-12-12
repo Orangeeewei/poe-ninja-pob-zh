@@ -1,13 +1,13 @@
 # 官方繁中欄位對接稽核
 
-patch:1.0.0.1
+patch:1.0.0.2.6
 
 由 CI 每日自動產生(`audit-coverage.mjs --out`)。「未對接」= 該欄有官方繁中但 `relevance.mjs` 尚未路由;
 若某欄的內容 poe.ninja 會顯示,把它加進 `relevance.mjs` 的 ROUTED 即可,下次 build 自動納入。
 
 ```
 
-=== 有官方繁中的 string 欄:251 個(curated 34 / 未對接 217) ===
+=== 有官方繁中的 string 欄:271 個(curated 34 / 未對接 237) ===
 
 --- 未對接、且以「句子」為主(最該納入 descriptions,exact-match 安全)---
 29297 譯 | 句26212 名1191 短1894 | NPCTextAudio.Text
@@ -19,28 +19,28 @@ patch:1.0.0.1
 13113 譯 | 句12837 名 129 短 147 | NPCTalkDialogueTextAudio.Text
         e.g. You know why I did it—to save our people. → 你知道我為什麼要這麼做──為了拯救我們的族人。
         e.g. You think I don't know that? → 你以為我不知道？
- 8661 譯 | 句8012 名 548 短 101 | MtxTypes.Name
+ 8701 譯 | 句8052 名 548 短 101 | MtxTypes.Name
         e.g. Pet Upgrade Scroll → 寵物升級卷軸
         e.g. Pet Convert to Normal Scroll → 寵物轉化卷軸
- 8426 譯 | 句8425 名   0 短   1 | MtxTypes.Description1
+ 8457 譯 | 句8456 名   0 短   1 | MtxTypes.Description1
         e.g. Can be used with an Upgradeable Pet → 可以用於可升級的寵物
         e.g. Can be used with an Upgradeable Pet → 可以用於可升級的寵物
- 5688 譯 | 句3628 名2051 短   9 | MtxTypes.Type
+ 5690 譯 | 句3628 名2053 短   9 | MtxTypes.Type
         e.g. Weapon Effect → 武器特效
         e.g. Weapon Modifier → 武器效果
  3380 譯 | 句2470 名 217 短 693 | MonsterVarieties.Name
         e.g. ANY MONSTER → 任意怪物
         e.g. Feral Primate → 野性靈長類
- 2619 譯 | 句1704 名 298 短 617 | NPCTalk.DialogueOption
+ 2619 譯 | 句1705 名 298 短 616 | NPCTalk.DialogueOption
         e.g. Introduction → 介紹
         e.g. Captain Fairgraves → 費爾船長
- 1889 譯 | 句1878 名  11 短   0 | QuestStates.Message
+ 1890 譯 | 句1879 名  11 短   0 | QuestStates.Message
         e.g. Quest Complete → 任務完成
         e.g. Take Renly's reward → 領取倫利的獎勵
- 1869 譯 | 句1868 名   1 短   0 | QuestStates.Text
+ 1870 譯 | 句1869 名   1 短   0 | QuestStates.Text
         e.g. Quest Complete - You have slain the Bloated Miller and received a reward from Renly. → 任務完
         e.g. Renly has offered you a reward for slaying the Bloated Miller. Take it. → 倫利要給你擊殺浮腫米勒的獎勵，收
- 1809 譯 | 句1803 名   6 短   0 | QuestStates.MapPinsText
+ 1810 譯 | 句1804 名   6 短   0 | QuestStates.MapPinsText
         e.g. Take Renly's reward → 領取倫利的獎勵
         e.g. Talk to the Blacksmith → 和鐵匠交談
  1320 譯 | 句1078 名 101 短 141 | ClientStrings2.Text
@@ -91,6 +91,12 @@ patch:1.0.0.1
   149 譯 | 句 148 名   1 短   0 | WorldAreas.Description
         e.g. A bastion of hope for those who survive → 為生存者而生的希望壁壘
         e.g. The drowned stare through muddied branches → 溺水者透過滿是泥濘的樹枝凝視著
+  137 譯 | 句 112 名  20 短   5 | ConquerorsTroopTypes.Name
+        e.g. Azak Spearfighter → 阿札克擲矛者
+        e.g. Azak Spearfighter → 阿札克擲矛者
+  137 譯 | 句 137 名   0 短   0 | ConquerorsTroopTypes.Description
+        e.g. Savage melee fighter. Trained to take down large enemies. → 殘暴的近戰鬥士。受過擊倒大型敵人的訓練。
+        e.g. Savage melee fighter. Trained to take down large enemies. → 殘暴的近戰鬥士。受過擊倒大型敵人的訓練。
   127 譯 | 句 113 名   1 短  13 | BestiaryRecipes.Description
         e.g. A Stack of 8 Chromatic Orbs → 1 個堆疊 8 個的幻色石
         e.g. A Stack of 4 Jeweller's Orbs → 1 個堆疊 4 個的工匠石
@@ -118,6 +124,9 @@ patch:1.0.0.1
   111 譯 | 句 111 名   0 短   0 | EndgameMapContent.Description
         e.g. Area contains a Powerful Map Boss → 區域含有一個強大地圖頭目
         e.g. Area contains an Otherworldly Breach → 區域含有一個異界的裂痕
+  107 譯 | 句 106 名   1 短   0 | ConquerorsRecruits.Name
+        e.g. Liberated Convoy → 獲解放的車隊
+        e.g. Fires of Ogham → 奧格姆村之火
    98 譯 | 句  97 名   1 短   0 | UITalkText.Text
         e.g. I've found a way to blaze a trail to the legendary temple of Atzoatl. A spell cast upon th
         e.g. Good to see you survived your first Incursion. → 很高興你從第一次穿越任務活著回來。
@@ -130,6 +139,12 @@ patch:1.0.0.1
    72 譯 | 句  72 名   0 短   0 | AwardDisplay.Text
         e.g. You have unlocked an additional item slot on the Map Device → 你已解鎖地圖裝置上額外的物品欄
         e.g. Atlas Mission from Kirac Received → 收到基拉克的輿圖任務
+   69 譯 | 句  60 名   8 短   1 | ConquerorsCastleUpgrades.Name
+        e.g. Barracks I → 軍營 I
+        e.g. Barracks II → 軍營 II
+   69 譯 | 句  69 名   0 短   0 | ConquerorsCastleUpgrades.Description
+        e.g. Basic quarters for infantry. Allows the recruitment of Ezomyte Soldiers. → 步兵的基本軍營。可招募艾茲麥士
+        e.g. Increases the production rate of Ezomyte Soldier. → 提升艾茲麥士兵的生產速度。
    69 譯 | 句  69 名   0 短   0 | HarvestCraftOptions.Text
         e.g. <white>{Reforge} a Rare item with random modifiers, including a <craftingfire>{Fire} modif
         e.g. <white>{Reforge} a Rare item with random modifiers, including a <craftingcold>{Cold} modif
@@ -169,6 +184,12 @@ patch:1.0.0.1
    50 譯 | 句  47 名   2 短   1 | BetrayalUpgrades.Name
         e.g. None → 無
         e.g. Korim's Journey → 庫姆的旅程
+   50 譯 | 句  40 名   8 短   2 | ConquerorsAtlasRecruits.Name
+        e.g. Azak Spearthrower → 阿札克擲矛者
+        e.g. Azak Throatcutter → 阿札克割喉者
+   50 譯 | 句  50 名   0 短   0 | ConquerorsAtlasRecruits.Description
+        e.g. A fine addition to any thriving Army. → 任何日益壯大的軍隊，都能因這名新成員的加入而如虎添翼。
+        e.g. A fine addition to any thriving Army. → 任何日益壯大的軍隊，都能因這名新成員的加入而如虎添翼。
    50 譯 | 句  29 名  11 短  10 | MicrotransactionCategory.Name
         e.g. Weapon Skin → 武器外觀
         e.g. Shield Skin → 護盾外觀
@@ -178,9 +199,15 @@ patch:1.0.0.1
    46 譯 | 句  46 名   0 短   0 | Incursion2RoomPerLevel.Description
         e.g. Contains Equipment → 包含裝備
         e.g. Contains Equipment → 包含裝備
+   45 譯 | 句  23 名   3 短  19 | ConquerorsTroopProperties.Name
+        e.g. Blocks Ranged Attacks → 格擋遠程攻擊
+        e.g. Invigorating → 振奮
    44 譯 | 句  44 名   0 短   0 | BuffVisuals.BuffDescription
         e.g. You are blinded by an enemy Blinding Aura → 你被敵人的致盲光環致盲
         e.g. You are significantly less accurate while standing in smoke → 在迷霧中時你大幅減少命中
+   44 譯 | 句  44 名   0 短   0 | ConquerorsTroopProperties.Description
+        e.g. 75% less Damage taken from Enemy Ranged Damage → 承受來自敵方遠程傷害的傷害總量少 75%
+        e.g. Allied Troops in front are Invigorated → 前方的友軍受到振奮
    44 譯 | 句  37 名   2 短   5 | WorldMapLegends.Name
         e.g. Current Location → 目前位置
         e.g. Town → 城鎮
@@ -265,12 +292,21 @@ patch:1.0.0.1
    23 譯 | 句  23 名   0 短   0 | Incursion2Crafting.Description
         e.g. Modifies a Corrupted Equipment or Jewel item unpredictably or destroys it → 不可預測的改造一件已汙染的裝
         e.g. Modifies a Corrupted Skill Gem unpredictably or destroys it → 不可預測的改造一顆已汙染的技能寶石，或摧毀它
+   22 譯 | 句  22 名   0 短   0 | ConquerorsMissions.Name
+        e.g. Forest Outpost → 森林前哨
+        e.g. Corrupted Hamlet → 腐化村莊
+   22 譯 | 句  22 名   0 短   0 | ConquerorsMissions.Description
+        e.g. The Count's Vanguard have a camp near the forest. Strike first. Set them on the back foot.
+        e.g. Geonor's hired thugs have taken over this hamlet, forcing its occupants to flee. Let's tak
    21 譯 | 句  21 名   0 短   0 | UltimatumWagerTypes.DisplayText
         e.g. 20 Artificer's Orbs → 20 顆工匠石
         e.g. 10 Orbs of Alchemy → 10 顆點金石
    19 譯 | 句  19 名   0 短   0 | CompletionNotifications.Description
         e.g. A nearby map has been overrun → 一張周遭的地圖已受到深淵佔據
         e.g. An adjacent map has been overrun → 一張相鄰的地圖已受到深淵佔據
+   19 譯 | 句  15 名   0 短   4 | ConquerorsCurrencyTypes.Name
+        e.g. Forgemark → 熔爐標記
+        e.g. Upgrading Forgemark → 升階熔爐標記
    19 譯 | 句  19 名   0 短   0 | EndgameMapObjectives.ObjectiveText
         e.g. Defeat the Map Boss → 擊敗 地圖頭目
         e.g. Defeat the Corrupted Boss → 擊敗腐化頭目
@@ -432,6 +468,9 @@ patch:1.0.0.1
         e.g. Hit enemies with <bold>{<white>{Armour Break}} <<skillicon:heavy_strike>> to remove their 
 
 --- 未對接、以「名稱/多字片語」為主 ---
+   48 譯 | 句   7 名  31 短  10 | GenericItemContainer.Name
+        e.g. Cassius → 卡修斯
+        e.g. Chest → 寶箱
    17 譯 | 句   0 名  13 短   4 | BindableVirtualKeys.Name
         e.g. Spacebar → 空白鍵
         e.g. Numpad 0 → 數字鍵 0
@@ -442,12 +481,14 @@ patch:1.0.0.1
 --- 未對接、以「單字短 UI」為主(高風險,需謹慎)---
  1294 譯 | 句 368 名 126 短 800 | Chests.Name
  1113 譯 | 句 431 名  38 短 644 | NPCs.ShortName
+  246 譯 | 句  10 名  16 短 220 | FilterSearchOptions.Name
   138 譯 | 句   9 名   6 短 123 | HideoutDoodadCategory.Name
    87 譯 | 句   1 名   0 短  86 | CharacterStartStates.Description
    74 譯 | 句  32 名   2 短  40 | HeistObjectives.Client
    53 譯 | 句   0 名   0 短  53 | Commands.Command
    48 譯 | 句  14 名   1 短  33 | CharacterPanelTabs.Text
    46 譯 | 句  13 名   3 短  30 | TieredMicrotransactionsVisuals.Description
+   45 譯 | 句  17 名   4 短  24 | UniqueSoulEntrapment.Id
    42 譯 | 句   9 名   2 短  31 | BestiaryGenus.Name
    42 譯 | 句   5 名   6 短  31 | BestiaryGenus.Name2
    38 譯 | 句   1 名   1 短  36 | HideoutDoodadTags.Name
@@ -465,6 +506,7 @@ patch:1.0.0.1
    14 譯 | 句   0 名   0 短  14 | StashTabAffinities.Name
    14 譯 | 句   0 名   0 短  14 | UniqueMagesLegacy.DisplayText
    13 譯 | 句   0 名   0 短  13 | BlightCraftingItems.NameShort
+   13 譯 | 句   3 名   1 短   9 | FilterSearchCategory.Name
    12 譯 | 句   1 名   1 短  10 | AdvancedCraftingBenchTabFilterTypes.Name
    12 譯 | 句   0 名   0 短  12 | BestiaryGroups.Name
    12 譯 | 句   1 名   0 短  11 | SkillCraftingData.Name
@@ -472,15 +514,12 @@ patch:1.0.0.1
    10 譯 | 句   0 名   0 短  10 | RitualRuneTypes.Type
     9 譯 | 句   1 名   1 短   7 | HeistJobs.Name
     7 譯 | 句   0 名   0 短   7 | AchievementSetsDisplay.Title
+    7 譯 | 句   0 名   0 短   7 | ConquerorsTroopTags.Name
     6 譯 | 句   0 名   0 短   6 | MonsterCategories.Name
     6 譯 | 句   0 名   0 短   6 | RelicItemEffectVariations.Description
     6 譯 | 句   0 名   0 短   6 | ShapeShiftForms.Name
     5 譯 | 句   0 名   0 短   5 | BetrayalChoices.Text
-    5 譯 | 句   0 名   0 短   5 | BetrayalJobs.Text
-    5 譯 | 句   0 名   0 短   5 | BindableVirtualKeys.Id
-    5 譯 | 句   0 名   0 短   5 | BrequelFruitRewardTypes.Name
-    5 譯 | 句   0 名   0 短   5 | ExpeditionCategory.Name
 
 === 總計未對接句子型欄位的可譯句數合計 ===
-未對接欄位的「句子」可譯數合計約 104707
+未對接欄位的「句子」可譯數合計約 105516
 ```
