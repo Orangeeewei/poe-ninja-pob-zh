@@ -1,6 +1,6 @@
 # 官方繁中欄位對接稽核
 
-patch:1.0.0.2.6
+patch:1.0.0.3.3
 
 由 CI 每日自動產生(`audit-coverage.mjs --out`)。「未對接」= 該欄有官方繁中但 `relevance.mjs` 尚未路由;
 若某欄的內容 poe.ninja 會顯示,把它加進 `relevance.mjs` 的 ROUTED 即可,下次 build 自動納入。
@@ -10,13 +10,13 @@ patch:1.0.0.2.6
 === 有官方繁中的 string 欄:271 個(curated 34 / 未對接 237) ===
 
 --- 未對接、且以「句子」為主(最該納入 descriptions,exact-match 安全)---
-29297 譯 | 句26212 名1191 短1894 | NPCTextAudio.Text
+29322 譯 | 句26219 名1206 短1897 | NPCTextAudio.Text
         e.g. To become a Master Fisherman, one thing is for certain: you're going to need a rod, prefer
         e.g. Excellent. You have passed the gear check and appear to have a fishing rod. A rather nice 
-25288 譯 | 句22816 名1331 短1141 | CharacterTextAudio.Text
+25289 譯 | 句22817 名1331 短1141 | CharacterTextAudio.Text
         e.g. I am a warrior, raised to honour my Ancestors, to die with a weapon in my hand and the Kar
         e.g. The dead should remember their place. → 亡者應牢記其所屬之地。
-13113 譯 | 句12837 名 129 短 147 | NPCTalkDialogueTextAudio.Text
+13614 譯 | 句13329 名 134 短 151 | NPCTalkDialogueTextAudio.Text
         e.g. You know why I did it—to save our people. → 你知道我為什麼要這麼做──為了拯救我們的族人。
         e.g. You think I don't know that? → 你以為我不知道？
  8701 譯 | 句8052 名 548 短 101 | MtxTypes.Name
@@ -28,10 +28,10 @@ patch:1.0.0.2.6
  5690 譯 | 句3628 名2053 短   9 | MtxTypes.Type
         e.g. Weapon Effect → 武器特效
         e.g. Weapon Modifier → 武器效果
- 3380 譯 | 句2470 名 217 短 693 | MonsterVarieties.Name
+ 3384 譯 | 句2474 名 217 短 693 | MonsterVarieties.Name
         e.g. ANY MONSTER → 任意怪物
         e.g. Feral Primate → 野性靈長類
- 2619 譯 | 句1705 名 298 短 616 | NPCTalk.DialogueOption
+ 2622 譯 | 句1708 名 298 短 616 | NPCTalk.DialogueOption
         e.g. Introduction → 介紹
         e.g. Captain Fairgraves → 費爾船長
  1890 譯 | 句1879 名  11 短   0 | QuestStates.Message
@@ -43,7 +43,7 @@ patch:1.0.0.2.6
  1810 譯 | 句1804 名   6 短   0 | QuestStates.MapPinsText
         e.g. Take Renly's reward → 領取倫利的獎勵
         e.g. Talk to the Blacksmith → 和鐵匠交談
- 1320 譯 | 句1078 名 101 短 141 | ClientStrings2.Text
+ 1329 譯 | 句1086 名 102 短 141 | ClientStrings2.Text
         e.g. Monster level: <magic>{{{0}}} → 怪物等級：<magic>{{{0}}}
         e.g. Corruption → 已汙染
  1213 譯 | 句 698 名  61 短 454 | NPCs.Name
@@ -52,7 +52,7 @@ patch:1.0.0.2.6
   773 譯 | 句 643 名  78 短  52 | MapPins.Name
         e.g. Ogham county, est. 1132ic in the province of Phaaryl Survey commissioned by the office of 
         e.g. The Riverbank → 河岸
-  720 譯 | 句 717 名   1 短   2 | BackendErrors.Text
+  727 譯 | 句 724 名   1 短   2 | BackendErrors.Text
         e.g. An account with this name already exists. → 此帳號已經存在。
         e.g. Account name must be at least 3 characters in length and is restricted to the characters a
   604 譯 | 句 604 名   0 短   0 | MapPins.FlavourText
@@ -73,12 +73,12 @@ patch:1.0.0.2.6
   234 譯 | 句 234 名   0 短   0 | LeagueInfo.Description
         e.g. In Path of Exile: Delve, you will delve into the Azurite Mine's infinite depths to extract
         e.g. Left untouched for over 250 years, the Azurite Mine has been consumed by a malevolent dark
+  227 譯 | 句 227 名   0 短   0 | EndgameMaps.FlavourText
+        e.g. The last light at the end of the world. → 末世之中的最後一道燈火。
+        e.g. Bright colours hide the rot beneath. → 明亮的色彩掩蓋住底下的腐敗。
   226 譯 | 句 186 名  13 短  27 | ArchnemesisMods.Name
         e.g. Extra Fire Damage → 額外火焰傷害
         e.g. Extra Fire Damage → 額外火焰傷害
-  224 譯 | 句 224 名   0 短   0 | EndgameMaps.FlavourText
-        e.g. The last light at the end of the world. → 末世之中的最後一道燈火。
-        e.g. Bright colours hide the rot beneath. → 明亮的色彩掩蓋住底下的腐敗。
   219 譯 | 句 163 名  35 短  21 | AchievementItems.Name
         e.g. Moeanu, The Undying → 不死之徒．摩艾努
         e.g. Tikiheme, Lord of Minnows → 敏諾之主．堤基赫莫
@@ -92,11 +92,17 @@ patch:1.0.0.2.6
         e.g. A bastion of hope for those who survive → 為生存者而生的希望壁壘
         e.g. The drowned stare through muddied branches → 溺水者透過滿是泥濘的樹枝凝視著
   137 譯 | 句 112 名  20 短   5 | ConquerorsTroopTypes.Name
-        e.g. Azak Spearfighter → 阿札克擲矛者
-        e.g. Azak Spearfighter → 阿札克擲矛者
+        e.g. Azak Spearfighter → 阿札克長矛鬥士
+        e.g. Azak Spearfighter → 阿札克長矛鬥士
   137 譯 | 句 137 名   0 短   0 | ConquerorsTroopTypes.Description
         e.g. Savage melee fighter. Trained to take down large enemies. → 殘暴的近戰鬥士。受過擊倒大型敵人的訓練。
         e.g. Savage melee fighter. Trained to take down large enemies. → 殘暴的近戰鬥士。受過擊倒大型敵人的訓練。
+  136 譯 | 句 123 名   3 短  10 | EndgameMapContent.Name
+        e.g. Powerful Map Boss → 強大地圖頭目
+        e.g. Breach → 裂痕
+  134 譯 | 句 134 名   0 短   0 | EndgameMapContent.Description
+        e.g. Area contains a Powerful Map Boss → 區域含有一個強大地圖頭目
+        e.g. Area contains an Otherworldly Breach → 區域含有一個異界的裂痕
   127 譯 | 句 113 名   1 短  13 | BestiaryRecipes.Description
         e.g. A Stack of 8 Chromatic Orbs → 1 個堆疊 8 個的幻色石
         e.g. A Stack of 4 Jeweller's Orbs → 1 個堆疊 4 個的工匠石
@@ -118,12 +124,6 @@ patch:1.0.0.2.6
   113 譯 | 句 113 名   0 短   0 | Achievements.Objective
         e.g. Catch each of the following Unique Fish. → 捕捉下列傳奇魚。
         e.g. Reach level 70 as a non-Hardcore character. → 在非專家模式中角色達到 70 級。
-  113 譯 | 句 100 名   3 短  10 | EndgameMapContent.Name
-        e.g. Powerful Map Boss → 強大地圖頭目
-        e.g. Breach → 裂痕
-  111 譯 | 句 111 名   0 短   0 | EndgameMapContent.Description
-        e.g. Area contains a Powerful Map Boss → 區域含有一個強大地圖頭目
-        e.g. Area contains an Otherworldly Breach → 區域含有一個異界的裂痕
   107 譯 | 句 106 名   1 短   0 | ConquerorsRecruits.Name
         e.g. Liberated Convoy → 獲解放的車隊
         e.g. Fires of Ogham → 奧格姆村之火
@@ -244,7 +244,7 @@ patch:1.0.0.2.6
    36 譯 | 句  36 名   0 短   0 | Incursion2RoomPerLevel.Description2
         e.g. May drop Quipolatl's Medallion or Uromoti's Medallion → 可能掉落 克特帕托聖徽 或 烏爾摩堤聖徽
         e.g. May drop Quipolatl's Medallion or Uromoti's Medallion → 可能掉落 克特帕托聖徽 或 烏爾摩堤聖徽
-   34 譯 | 句  33 名   1 短   0 | CompletionNotifications.Title
+   35 譯 | 句  34 名   1 短   0 | CompletionNotifications.Title
         e.g. Map Completed → 完成的地圖
         e.g. Map Completed → 完成的地圖
    34 譯 | 句  31 名   2 短   1 | PassiveKeystoneList.DisplayText
@@ -301,7 +301,7 @@ patch:1.0.0.2.6
    21 譯 | 句  21 名   0 短   0 | UltimatumWagerTypes.DisplayText
         e.g. 20 Artificer's Orbs → 20 顆工匠石
         e.g. 10 Orbs of Alchemy → 10 顆點金石
-   19 譯 | 句  19 名   0 短   0 | CompletionNotifications.Description
+   20 譯 | 句  20 名   0 短   0 | CompletionNotifications.Description
         e.g. A nearby map has been overrun → 一張周遭的地圖已受到深淵佔據
         e.g. An adjacent map has been overrun → 一張相鄰的地圖已受到深淵佔據
    19 譯 | 句  15 名   0 短   4 | ConquerorsCurrencyTypes.Name
@@ -521,5 +521,5 @@ patch:1.0.0.2.6
     5 譯 | 句   0 名   0 短   5 | BetrayalChoices.Text
 
 === 總計未對接句子型欄位的可譯句數合計 ===
-未對接欄位的「句子」可譯數合計約 105516
+未對接欄位的「句子」可譯數合計約 106109
 ```
