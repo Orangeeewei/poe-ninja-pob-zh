@@ -67,6 +67,7 @@ export const SPECIAL_TABLES = {
   Words: ['Text', 'Text2'],            // 傳奇名(多字 Text2)
   UniqueStashLayout: ['WordsKey'],     // 傳奇分頁 → Words 列索引(join 鍵,非 string)
   ClientStrings: ['Text'],             // 自動長句規則(desc)+ 藥劑/護符模板(stats)
+  EssenceTargetItemCategories: ['Text'], // 1.0 精髓「物品類型限制」前綴官方全文(build-ui 最後才掃,既有 key 不覆蓋)
 };
 
 // uiAuto 整節點精確比對的長度上限(超過視為句子,改走 desc;避免 lore 句進 ui)。
