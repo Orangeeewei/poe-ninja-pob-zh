@@ -7,7 +7,7 @@ patch:1.0.0.3.3
 
 ```
 
-=== 有官方繁中的 string 欄:271 個(curated 34 / 未對接 237) ===
+=== 有官方繁中的 string 欄:271 個(curated 35 / 未對接 236) ===
 
 --- 未對接、且以「句子」為主(最該納入 descriptions,exact-match 安全)---
 29322 譯 | 句26219 名1206 短1897 | NPCTextAudio.Text
@@ -178,9 +178,6 @@ patch:1.0.0.3.3
    53 譯 | 句  52 名   0 短   1 | SanctumPersistentEffects.BoonDesc
         e.g. Monsters deal 20% less Damage → 怪物造成 20% 更少傷害
         e.g. 40% increased Movement Speed → 增加 40% 移動速度
-   51 譯 | 句  28 名   1 短  22 | EssenceTargetItemCategories.Text
-        e.g. Equipment → 裝備
-        e.g. Martial Weapon → 軍用武器
    50 譯 | 句  47 名   2 短   1 | BetrayalUpgrades.Name
         e.g. None → 無
         e.g. Korim's Journey → 庫姆的旅程
@@ -521,5 +518,5 @@ patch:1.0.0.3.3
     5 譯 | 句   0 名   0 短   5 | BetrayalChoices.Text
 
 === 總計未對接句子型欄位的可譯句數合計 ===
-未對接欄位的「句子」可譯數合計約 106109
+未對接欄位的「句子」可譯數合計約 106081
 ```
