@@ -43,6 +43,10 @@ jobs:
           node gen-config.mjs
           node node_modules/pathofexile-dat/dist/cli/run.js
 
+      # 暫譯層(tools/provisional-zh.json):先拿掉字典裡的暫譯,官方譯名才能補進來
+      - name: 移除暫譯(讓官方譯名優先)
+        run: node tools/provisional.mjs strip
+
       # 4) 重建名稱字典:POEDB 爬蟲(技能/職業/傳奇)→ 再合併資料匯出(通貨/底材/天賦)
       - name: 重建名稱字典
         run: |
@@ -68,6 +72,10 @@ jobs:
         env:
           POE2_PATCH: ${{ steps.patch.outputs.version }}
         run: node build-stats.mjs
+
+      # 官方還沒有繁中的句子/名稱補上暫譯;已被官方取代的暫譯會列在 log
+      - name: 補上暫譯(官方還沒有的)
+        run: node tools/provisional.mjs fill
 
       # 6) 重算版本檔(build 用毫秒時間戳,確保比舊的新)
       - name: 重算版本檔

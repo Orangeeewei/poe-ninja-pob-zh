@@ -1,0 +1,76 @@
+{
+  "_note": "暫譯:官方繁中還沒有的句子/名稱(2026-12-14 PoE2 1.0.0.3.3 上線時整理,用語取自官方既有譯名)。tools/provisional.mjs 只在官方資料沒有同一個英文時才補進字典;官方出了會自動以官方為準,fill 時會列出哪些暫譯已被官方取代、可以刪掉。",
+  "stats": [
+    {
+      "en": "{0}% chance to reveal a distant The Ezomyte Megaliths Map when completing Summoning Circles",
+      "zh": "完成召喚法陣時有{0}%機率揭示一張遠處的艾茲麥巨石地圖"
+    },
+    {
+      "en": "Enemies Electrocuted by Supported Skills Trigger Voltaic Fulmination on death",
+      "zh": "被輔助技能觸電的敵人在死亡時觸發伏打轟鳴"
+    },
+    {
+      "en": "Allies in your Presence gain Guard equal to 10% of your maximum Life for {0} seconds, every 6 seconds while",
+      "zh": "被輔助的技能啟用時，每6秒使你存在範圍內的友軍獲得等同於你10%最大生命的守護，持續{0}秒"
+    },
+    {
+      "en": "a Supported Skill is active",
+      "zh": "（被輔助的技能啟用時）"
+    },
+    {
+      "en": "Allies in your Presence gain Guard equal to 10% of your maximum Life for {0} seconds, every 6 seconds while a Supported Skill is active",
+      "zh": "被輔助的技能啟用時，每6秒使你存在範圍內的友軍獲得等同於你10%最大生命的守護，持續{0}秒"
+    },
+    {
+      "en": "Generate a Power Charge with Supported Skills provides a Buff that causes your next {0} Spell casts to Trigger Spark",
+      "zh": "以被輔助的技能產生暴擊球時，提供一個增益效果，使你接下來{0}次施放法術時觸發電球"
+    },
+    {
+      "en": "Consumes 10 Energy per {0} seconds of Base Skill Attack Time of Socketed Attacks to create a visage which uses that Attack",
+      "zh": "插槽中的攻擊每有{0}秒技能基礎攻擊時間消耗10點能量，創造一道使用該攻擊的幻象"
+    },
+    {
+      "en": "Conduit of the Stormy Seas also Triggers Brinerot Arc when you use a Strike within its radius",
+      "zh": "你在怒海導引範圍內使用打擊時，它也會觸發布琳洛特電弧"
+    },
+    {
+      "en": "Conduit of the Stormy Seas creates two Conduits",
+      "zh": "怒海導引會創造兩個導引"
+    },
+    {
+      "en": "{0}% more Electrocute Buildup for each 1% of enemy's Ailment Threshold dealt by the affected Ignite per second",
+      "zh": "受影響的點燃每秒每造成敵人1%異常狀態門檻的傷害，即有{0}%更多觸電累積"
+    },
+    {
+      "en": "Inflict {0}% more Corrupted Blood per 10 Upfront Life Cost of Triggered Skill",
+      "zh": "被觸發的技能每有10點前期生命消耗，施加{0}%更多腐化之血"
+    },
+    {
+      "en": "Hits with this Weapon have {0}% chance to Trigger Molten Shower per 25 Strength",
+      "zh": "此武器的擊中每有25點力量，即有{0}%機率觸發熔火噴濺"
+    }
+  ],
+  "names": {
+    "Growing Power": "增長之力",
+    "Chaos Infusion": "混沌灌注",
+    "Shard of Winter Stages": "凜冬裂片疊層",
+    "Arohongui's Blood Moon Stages": "艾蘿紅薇的血月疊層",
+    "Siege of Sands Stages": "群沙狂襲疊層",
+    "Empowered Medallion": "強化聖徽"
+  },
+  "descriptions": {
+    "Your spells are empowered with lightning damage.": "你的法術以閃電傷害強化。",
+    "10% increased Mana Battery effect per stack.": "每層增加10%盈魔風暴效果。",
+    "Deflected taken Hits.": "偏斜承受的擊中。",
+    "Lose 1 Magic Barrier when taking damage from a Deflected Hit.": "承受被偏斜的擊中傷害時失去1層魔法護盾。",
+    "Stores some of the Physical damage that you prevent from Hits you take.": "儲存部分你從承受的擊中所免除的物理傷害。",
+    "Each Daresso's Dance causes you to Gain Deflection Rating equal to 10% of Evasion Rating and 2% increased Skill Speed.": "每層德瑞索之舞使你獲得等同於10%閃避值的偏斜值，並增加2%技能速度。",
+    "Slows target.": "使目標緩速。",
+    "Grants the benefits of Sprinting.": "賦予衝刺的效果。",
+    "Increases bonuses gained from your Equipped Amulet.": "增加來自你裝備中項鍊的加成。",
+    "Attack Hits always inflict Bleeding.": "攻擊擊中總是會施加流血。",
+    "Enemies in your Presence gain Corrupted Blood every second.": "你存在範圍內的敵人每秒獲得腐化之血。",
+    "Increases Immobilisation Buildup taken.": "增加承受的禁錮累積。",
+    "Send forward a Large Blade when you Heavy Stun an enemy to deal large damage and Impale.": "沉重暈眩敵人時向前送出一把巨刃，造成大量傷害並施加穿刺。"
+  }
+}
