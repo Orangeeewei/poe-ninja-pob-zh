@@ -44,11 +44,22 @@ function loadJoin(table, col = 'Name') {
 const dict = JSON.parse(readFileSync(dictPath, 'utf8'));
 const names = dict.names || {};
 let added = 0;
+// 遊戲官方名稱先收進 game(多個來源同一英文時,先出現的來源優先,與舊行為一致),
+// 最後再「覆蓋」寫進 names:官方改譯(例 1.0.0.3.3 Mana Battery 永恆魔力風暴→盈魔風暴、
+// Banner 旗幟→鬥旗)才會更新。舊版只補沒有的 key,既有值永遠不變 → 12/14 實測 437 筆過時/錯配。
+// 手動補的條目(Keywords 等)不在遊戲名稱表裡,不受影響。
+const game = {};
+const put = (en, zh) => {
+  zh = zh.trim();
+  if (en in game) return false;
+  game[en] = zh;
+  return !(en in names);
+};
 for (const table of TABLES) {
   const m = loadJoin(table);
   let a = 0;
   for (const [en, zh] of Object.entries(m)) {
-    if (!(en in names)) { names[en] = zh; a++; }
+    if (put(en, zh)) a++;
   }
   added += a;
   console.log(`${table}: 可用 ${Object.keys(m).length} 筆，新增 ${a} 筆`);
@@ -69,7 +80,7 @@ for (const table of TABLES) {
     if (bad(enName) || badZh(zhName) || enName === zhName) continue;
     if (isCJK(enName) || !isCJK(zhName)) continue;
     avail++;
-    if (!(enName in names)) { names[enName] = zhName; a++; }
+    if (put(enName, zhName)) a++;
   }
   added += a;
   console.log(`ActiveSkills.DisplayedName(技能名,列序對齊): 可用 ${avail} 筆，新增 ${a} 筆`);
@@ -95,7 +106,7 @@ try {
     if (seen.has(en)) continue;
     seen.add(en);
     avail++;
-    if (!(en in names)) { names[en] = zh; a++; }
+    if (put(en, zh)) a++;
   }
   added += a;
   console.log(`UniqueStashLayout→Words.Text2(傳奇名): 可用 ${avail} 筆，新增 ${a} 筆`);
@@ -111,13 +122,27 @@ try {
     if (!en.includes(' ')) continue; // 只收多字 → 避開單字 affix 字庫
     if (bad(en) || !zh || badZh(zh) || en === zh) continue;
     if (isCJK(en) || !isCJK(zh)) continue;
-    if (!(en in names)) { names[en] = zh; m++; }
+    if (put(en, zh)) m++;
   }
   added += m;
   console.log(`Words.Text2(多字傳奇名,含遺物/碑牌): 新增 ${m} 筆`);
 } catch (e) {
   console.warn('skip Words/UniqueStashLayout', e.message);
 }
+
+// 例外:既有值剛好等於官方 UI 字典(uiAuto,昇華/關鍵字等表)的譯名就保留 ——
+// 例「Shaman」昇華名官方是狂徒薩滿,PassiveSkills 的昇華起點節點才叫薩滿。
+const uiAuto = dict.uiAuto || {};
+let updated = 0;
+let keptUi = 0;
+for (const [en, zh] of Object.entries(game)) {
+  if (en in names && names[en] !== zh) {
+    if (uiAuto[en.toLowerCase()] === names[en]) { keptUi++; continue; }
+    updated++;
+  }
+  names[en] = zh;
+}
+console.log(`官方名稱覆蓋既有值:更新 ${updated} 筆(與 UI 官方譯名一致而保留 ${keptUi} 筆)`);
 
 const sorted = {};
 for (const k of Object.keys(names).sort()) sorted[k] = names[k];
