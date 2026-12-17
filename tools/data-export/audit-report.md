@@ -1,6 +1,6 @@
 # 官方繁中欄位對接稽核
 
-patch:1.0.0.4.3
+patch:1.0.0.5.2
 
 由 CI 每日自動產生(`audit-coverage.mjs --out`)。「未對接」= 該欄有官方繁中但 `relevance.mjs` 尚未路由;
 若某欄的內容 poe.ninja 會顯示,把它加進 `relevance.mjs` 的 ROUTED 即可,下次 build 自動納入。
@@ -16,7 +16,7 @@ patch:1.0.0.4.3
 25289 譯 | 句22817 名1331 短1141 | CharacterTextAudio.Text
         e.g. I am a warrior, raised to honour my Ancestors, to die with a weapon in my hand and the Kar
         e.g. The dead should remember their place. → 亡者應牢記其所屬之地。
-13614 譯 | 句13329 名 134 短 151 | NPCTalkDialogueTextAudio.Text
+13579 譯 | 句13300 名 134 短 145 | NPCTalkDialogueTextAudio.Text
         e.g. You know why I did it—to save our people. → 你知道我為什麼要這麼做──為了拯救我們的族人。
         e.g. You think I don't know that? → 你以為我不知道？
  8703 譯 | 句8054 名 548 短 101 | MtxTypes.Name
@@ -46,16 +46,16 @@ patch:1.0.0.4.3
  1331 譯 | 句1088 名 102 短 141 | ClientStrings2.Text
         e.g. Monster level: <magic>{{{0}}} → 怪物等級：<magic>{{{0}}}
         e.g. Corruption → 已汙染
- 1215 譯 | 句 700 名  61 短 454 | NPCs.Name
+ 1215 譯 | 句 699 名  62 短 454 | NPCs.Name
         e.g. Oba → 歐霸
         e.g. Krillson, Master Fisherman → 釣魚大師克里爾森
-  773 譯 | 句 643 名  78 短  52 | MapPins.Name
+  771 譯 | 句 641 名  78 短  52 | MapPins.Name
         e.g. Ogham county, est. 1132ic in the province of Phaaryl Survey commissioned by the office of 
         e.g. The Riverbank → 河岸
   727 譯 | 句 724 名   1 短   2 | BackendErrors.Text
         e.g. An account with this name already exists. → 此帳號已經存在。
         e.g. Account name must be at least 3 characters in length and is restricted to the characters a
-  604 譯 | 句 604 名   0 短   0 | MapPins.FlavourText
+  602 譯 | 句 602 名   0 短   0 | MapPins.FlavourText
         e.g. Dregs and filth from the Manor gather in silence. → 宅第的殘渣與穢物在靜默中匯集。
         e.g. ...intermittent growls echo along the Riverbank, but there is a distant, rythmic sawing of
   424 譯 | 句 256 名  36 短 132 | Music.Name
@@ -182,7 +182,7 @@ patch:1.0.0.4.3
         e.g. None → 無
         e.g. Korim's Journey → 庫姆的旅程
    50 譯 | 句  40 名   8 短   2 | ConquerorsAtlasRecruits.Name
-        e.g. Azak Spearthrower → 阿札克擲矛者
+        e.g. Azak Spearfighter → 阿札克擲矛者
         e.g. Azak Throatcutter → 阿札克割喉者
    50 譯 | 句  50 名   0 短   0 | ConquerorsAtlasRecruits.Description
         e.g. A fine addition to any thriving Army. → 任何日益壯大的軍隊，都能因這名新成員的加入而如虎添翼。
@@ -471,7 +471,7 @@ patch:1.0.0.4.3
    17 譯 | 句   0 名  13 短   4 | BindableVirtualKeys.Name
         e.g. Spacebar → 空白鍵
         e.g. Numpad 0 → 數字鍵 0
-   11 譯 | 句   0 名   6 短   5 | MusicCategories.Name
+   13 譯 | 句   0 名   8 短   5 | MusicCategories.Name
         e.g. Boss Fights → 頭目戰
         e.g. Encampments → 營地
 
@@ -518,5 +518,5 @@ patch:1.0.0.4.3
     5 譯 | 句   0 名   0 短   5 | BetrayalChoices.Text
 
 === 總計未對接句子型欄位的可譯句數合計 ===
-未對接欄位的「句子」可譯數合計約 106233
+未對接欄位的「句子」可譯數合計約 106199
 ```
