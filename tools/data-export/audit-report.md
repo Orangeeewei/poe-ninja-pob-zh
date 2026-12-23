@@ -1,85 +1,85 @@
 # 官方繁中欄位對接稽核
 
-patch:1.0.0.5.3
+patch:1.0.1.1
 
 由 CI 每日自動產生(`audit-coverage.mjs --out`)。「未對接」= 該欄有官方繁中但 `relevance.mjs` 尚未路由;
 若某欄的內容 poe.ninja 會顯示,把它加進 `relevance.mjs` 的 ROUTED 即可,下次 build 自動納入。
 
 ```
 
-=== 有官方繁中的 string 欄:271 個(curated 35 / 未對接 236) ===
+=== 有官方繁中的 string 欄:272 個(curated 35 / 未對接 237) ===
 
 --- 未對接、且以「句子」為主(最該納入 descriptions,exact-match 安全)---
 29328 譯 | 句26225 名1206 短1897 | NPCTextAudio.Text
         e.g. To become a Master Fisherman, one thing is for certain: you're going to need a rod, prefer
         e.g. Excellent. You have passed the gear check and appear to have a fishing rod. A rather nice 
-25289 譯 | 句22817 名1331 短1141 | CharacterTextAudio.Text
+25299 譯 | 句22817 名1331 短1151 | CharacterTextAudio.Text
         e.g. I am a warrior, raised to honour my Ancestors, to die with a weapon in my hand and the Kar
         e.g. The dead should remember their place. → 亡者應牢記其所屬之地。
-13579 譯 | 句13300 名 134 短 145 | NPCTalkDialogueTextAudio.Text
+13608 譯 | 句13329 名 134 短 145 | NPCTalkDialogueTextAudio.Text
         e.g. You know why I did it—to save our people. → 你知道我為什麼要這麼做──為了拯救我們的族人。
         e.g. You think I don't know that? → 你以為我不知道？
- 8703 譯 | 句8054 名 548 短 101 | MtxTypes.Name
+ 8733 譯 | 句8084 名 548 短 101 | MtxTypes.Name
         e.g. Pet Upgrade Scroll → 寵物升級卷軸
         e.g. Pet Convert to Normal Scroll → 寵物轉化卷軸
- 8459 譯 | 句8458 名   0 短   1 | MtxTypes.Description1
+ 8488 譯 | 句8487 名   0 短   1 | MtxTypes.Description1
         e.g. Can be used with an Upgradeable Pet → 可以用於可升級的寵物
         e.g. Can be used with an Upgradeable Pet → 可以用於可升級的寵物
- 5690 譯 | 句3628 名2053 短   9 | MtxTypes.Type
+ 5702 譯 | 句3636 名2057 短   9 | MtxTypes.Type
         e.g. Weapon Effect → 武器特效
         e.g. Weapon Modifier → 武器效果
- 3403 譯 | 句2480 名 229 短 694 | MonsterVarieties.Name
+ 3544 譯 | 句2570 名 232 短 742 | MonsterVarieties.Name
         e.g. ANY MONSTER → 任意怪物
         e.g. Feral Primate → 野性靈長類
  2623 譯 | 句1709 名 298 短 616 | NPCTalk.DialogueOption
         e.g. Introduction → 介紹
         e.g. Captain Fairgraves → 費爾船長
- 1891 譯 | 句1880 名  11 短   0 | QuestStates.Message
+ 1897 譯 | 句1886 名  11 短   0 | QuestStates.Message
         e.g. Quest Complete → 任務完成
         e.g. Take Renly's reward → 領取倫利的獎勵
- 1871 譯 | 句1870 名   1 短   0 | QuestStates.Text
+ 1877 譯 | 句1876 名   1 短   0 | QuestStates.Text
         e.g. Quest Complete - You have slain the Bloated Miller and received a reward from Renly. → 任務完
         e.g. Renly has offered you a reward for slaying the Bloated Miller. Take it. → 倫利要給你擊殺浮腫米勒的獎勵，收
- 1811 譯 | 句1805 名   6 短   0 | QuestStates.MapPinsText
+ 1816 譯 | 句1810 名   6 短   0 | QuestStates.MapPinsText
         e.g. Take Renly's reward → 領取倫利的獎勵
         e.g. Talk to the Blacksmith → 和鐵匠交談
- 1331 譯 | 句1088 名 102 短 141 | ClientStrings2.Text
+ 1341 譯 | 句1097 名 102 短 142 | ClientStrings2.Text
         e.g. Monster level: <magic>{{{0}}} → 怪物等級：<magic>{{{0}}}
         e.g. Corruption → 已汙染
- 1215 譯 | 句 699 名  62 短 454 | NPCs.Name
+ 1216 譯 | 句 700 名  62 短 454 | NPCs.Name
         e.g. Oba → 歐霸
         e.g. Krillson, Master Fisherman → 釣魚大師克里爾森
   771 譯 | 句 641 名  78 短  52 | MapPins.Name
         e.g. Ogham county, est. 1132ic in the province of Phaaryl Survey commissioned by the office of 
         e.g. The Riverbank → 河岸
-  727 譯 | 句 724 名   1 短   2 | BackendErrors.Text
+  730 譯 | 句 727 名   1 短   2 | BackendErrors.Text
         e.g. An account with this name already exists. → 此帳號已經存在。
         e.g. Account name must be at least 3 characters in length and is restricted to the characters a
   602 譯 | 句 602 名   0 短   0 | MapPins.FlavourText
         e.g. Dregs and filth from the Manor gather in silence. → 宅第的殘渣與穢物在靜默中匯集。
         e.g. ...intermittent growls echo along the Riverbank, but there is a distant, rythmic sawing of
-  424 譯 | 句 256 名  36 短 132 | Music.Name
+  473 譯 | 句 304 名  37 短 132 | Music.Name
         e.g. Default Hideout Music → 藏身處預設音樂
         e.g. Silence → 寧靜
-  278 譯 | 句 220 名  32 短  26 | MinimapIcons.Name
+  279 譯 | 句 220 名  32 短  27 | MinimapIcons.Name
         e.g. Waypoint → 傳送點
         e.g. Map Device → 地圖裝置
+  249 譯 | 句 205 名  15 短  29 | ArchnemesisMods.Name
+        e.g. Extra Fire Damage → 額外火焰傷害
+        e.g. Extra Fire Damage → 額外火焰傷害
   240 譯 | 句 195 名  45 短   0 | DelveFeatures.Name
         e.g. Mine Entrance → 礦脈入口
         e.g. Azurite Cavity → 碧藍窟窿
   239 譯 | 句 239 名   0 短   0 | DelveFeatures.Description
         e.g. Contains Azurite → 包含碧藍礦
         e.g. Contains a Breach → 包含一個裂痕
+  234 譯 | 句 234 名   0 短   0 | EndgameMaps.FlavourText
+        e.g. The last light at the end of the world. → 末世之中的最後一道燈火。
+        e.g. Bright colours hide the rot beneath. → 明亮的色彩掩蓋住底下的腐敗。
   234 譯 | 句 234 名   0 短   0 | LeagueInfo.Description
         e.g. In Path of Exile: Delve, you will delve into the Azurite Mine's infinite depths to extract
         e.g. Left untouched for over 250 years, the Azurite Mine has been consumed by a malevolent dark
-  227 譯 | 句 187 名  13 短  27 | ArchnemesisMods.Name
-        e.g. Extra Fire Damage → 額外火焰傷害
-        e.g. Extra Fire Damage → 額外火焰傷害
-  227 譯 | 句 227 名   0 短   0 | EndgameMaps.FlavourText
-        e.g. The last light at the end of the world. → 末世之中的最後一道燈火。
-        e.g. Bright colours hide the rot beneath. → 明亮的色彩掩蓋住底下的腐敗。
-  219 譯 | 句 163 名  35 短  21 | AchievementItems.Name
+  219 譯 | 句 162 名  36 短  21 | AchievementItems.Name
         e.g. Moeanu, The Undying → 不死之徒．摩艾努
         e.g. Tikiheme, Lord of Minnows → 敏諾之主．堤基赫莫
   204 譯 | 句 204 名   0 短   0 | BetrayalTraitorRewards.Description
@@ -124,12 +124,21 @@ patch:1.0.0.5.3
   113 譯 | 句 113 名   0 短   0 | Achievements.Objective
         e.g. Catch each of the following Unique Fish. → 捕捉下列傳奇魚。
         e.g. Reach level 70 as a non-Hardcore character. → 在非專家模式中角色達到 70 級。
+  112 譯 | 句  88 名  20 短   4 | ConquerorsAtlasRecruits.Name
+        e.g. Azak Spearfighter → 阿札克矛手
+        e.g. Azak Throatcutter → 阿札克割喉者
+  112 譯 | 句 112 名   0 短   0 | ConquerorsAtlasRecruits.Description
+        e.g. A fine addition to any thriving Army. → 任何日益壯大的軍隊，都能因這名新成員的加入而如虎添翼。
+        e.g. A fine addition to any thriving Army. → 任何日益壯大的軍隊，都能因這名新成員的加入而如虎添翼。
   107 譯 | 句 106 名   1 短   0 | ConquerorsRecruits.Name
         e.g. Liberated Convoy → 獲解放的車隊
         e.g. Fires of Ogham → 奧格姆村之火
    98 譯 | 句  97 名   1 短   0 | UITalkText.Text
         e.g. I've found a way to blaze a trail to the legendary temple of Atzoatl. A spell cast upon th
         e.g. Good to see you survived your first Incursion. → 很高興你從第一次穿越任務活著回來。
+   97 譯 | 句  97 名   0 短   0 | Affinities.Id
+        e.g. Lesser Molten Affinity → 低階熔火親和
+        e.g. Lesser Glacial Affinity → 低階冰川親和
    81 譯 | 句  69 名   2 短  10 | Incursion2RoomPerLevel.Name
         e.g. Path → 路徑
         e.g. Guardhouse → 衛兵所
@@ -181,12 +190,6 @@ patch:1.0.0.5.3
    50 譯 | 句  47 名   2 短   1 | BetrayalUpgrades.Name
         e.g. None → 無
         e.g. Korim's Journey → 庫姆的旅程
-   50 譯 | 句  40 名   8 短   2 | ConquerorsAtlasRecruits.Name
-        e.g. Azak Spearfighter → 阿札克擲矛者
-        e.g. Azak Throatcutter → 阿札克割喉者
-   50 譯 | 句  50 名   0 短   0 | ConquerorsAtlasRecruits.Description
-        e.g. A fine addition to any thriving Army. → 任何日益壯大的軍隊，都能因這名新成員的加入而如虎添翼。
-        e.g. A fine addition to any thriving Army. → 任何日益壯大的軍隊，都能因這名新成員的加入而如虎添翼。
    50 譯 | 句  29 名  11 短  10 | MicrotransactionCategory.Name
         e.g. Weapon Skin → 武器外觀
         e.g. Shield Skin → 護盾外觀
@@ -301,15 +304,15 @@ patch:1.0.0.5.3
    21 譯 | 句  21 名   0 短   0 | UltimatumWagerTypes.DisplayText
         e.g. 20 Artificer's Orbs → 20 顆工匠石
         e.g. 10 Orbs of Alchemy → 10 顆點金石
+   20 譯 | 句  20 名   0 短   0 | EndgameMapObjectives.ObjectiveText
+        e.g. Defeat the Map Boss → 擊敗 地圖頭目
+        e.g. Defeat the Corrupted Boss → 擊敗腐化頭目
+   20 譯 | 句  20 名   0 短   0 | EndgameMapObjectives.CompletionText
+        e.g. Map Boss Defeated → 已擊敗地圖頭目
+        e.g. Corrupted Nexus Cleansed → 已淨化腐化聖域
    19 譯 | 句  15 名   0 短   4 | ConquerorsCurrencyTypes.Name
         e.g. Forgemark → 熔爐標記
         e.g. Upgrading Forgemark → 升階熔爐標記
-   19 譯 | 句  19 名   0 短   0 | EndgameMapObjectives.ObjectiveText
-        e.g. Defeat the Map Boss → 擊敗 地圖頭目
-        e.g. Defeat the Corrupted Boss → 擊敗腐化頭目
-   19 譯 | 句  19 名   0 短   0 | EndgameMapObjectives.CompletionText
-        e.g. Map Boss Defeated → 已擊敗地圖頭目
-        e.g. Corrupted Nexus Cleansed → 已淨化腐化聖域
    19 譯 | 句  17 名   2 短   0 | MemoryLineType.Suffix
         e.g. of Organised Chaos → 組織混沌之
         e.g. of Ransacked Relics → 洗劫遺物之
@@ -383,7 +386,7 @@ patch:1.0.0.5.3
         e.g. Trait: Natural resilience to Chaos → 特質：對混沌攻擊具備天然抗性
         e.g. Trait: Arrows fly fast and true → 特質：箭矢飛行迅速且精準
    10 譯 | 句  10 名   0 短   0 | RitualRuneTypes.Description
-        e.g. Waves of Blood pass through the Ritual Site → 淹沒祭祀地點的鮮血浪潮
+        e.g. Waves of Blood pass through the Ritual Site → 鮮血浪潮將會行徑祭祀地點
         e.g. Crimson Wolves strike from the Darkness → 赤紅狼群從黑暗中發動攻擊
    10 譯 | 句  10 名   0 短   0 | StashAvailabilities.Message
         e.g. The Divination Card Stash is currently not supported in this game version. → 此遊戲版本目前不支援命運卡
@@ -476,8 +479,8 @@ patch:1.0.0.5.3
         e.g. Encampments → 營地
 
 --- 未對接、以「單字短 UI」為主(高風險,需謹慎)---
- 1294 譯 | 句 368 名 126 短 800 | Chests.Name
- 1115 譯 | 句 433 名  38 短 644 | NPCs.ShortName
+ 1307 譯 | 句 373 名 129 短 805 | Chests.Name
+ 1117 譯 | 句 433 名  39 短 645 | NPCs.ShortName
   246 譯 | 句  10 名  16 短 220 | FilterSearchOptions.Name
   138 譯 | 句   9 名   6 短 123 | HideoutDoodadCategory.Name
    87 譯 | 句   1 名   0 短  86 | CharacterStartStates.Description
@@ -518,5 +521,5 @@ patch:1.0.0.5.3
     5 譯 | 句   0 名   0 短   5 | BetrayalChoices.Text
 
 === 總計未對接句子型欄位的可譯句數合計 ===
-未對接欄位的「句子」可譯數合計約 106199
+未對接欄位的「句子」可譯數合計約 106709
 ```
