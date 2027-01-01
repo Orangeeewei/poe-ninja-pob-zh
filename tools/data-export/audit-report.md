@@ -7,7 +7,7 @@ patch:1.0.1.2.3
 
 ```
 
-=== 有官方繁中的 string 欄:272 個(curated 35 / 未對接 237) ===
+=== 有官方繁中的 string 欄:274 個(curated 35 / 未對接 239) ===
 
 --- 未對接、且以「句子」為主(最該納入 descriptions,exact-match 安全)---
 29328 譯 | 句26225 名1206 短1897 | NPCTextAudio.Text
@@ -250,6 +250,12 @@ patch:1.0.1.2.3
    34 譯 | 句  31 名   2 短   1 | PassiveKeystoneList.DisplayText
         e.g. Ancestral Bond → 先祖魂約
         e.g. Giant's Blood → 巨人之血
+   34 譯 | 句  34 名   0 短   0 | PassiveSkillQuestStaticRewards.UnlockText
+        e.g. Unlocked in Act 1 → 於第一章解鎖
+        e.g. Unlocked in Act 1 → 於第一章解鎖
+   34 譯 | 句  34 名   0 短   0 | PassiveSkillQuestStaticRewards.Description
+        e.g. Find Beira in Clearfell → 在皆伐尋找貝伊拉
+        e.g. Find the King in the Mists in Freythorn → 在弗雷索恩尋找迷霧之王
    33 譯 | 句  33 名   0 短   0 | AdvancedSkillsTutorial.Description
         e.g. A channelled, area of effect chaos spell that applies a debuff to enemies. Debuffed enemie
         e.g. A cold based projectile spell that pierces enemies, dealing cold damage with a chance to f
@@ -521,5 +527,5 @@ patch:1.0.1.2.3
     5 譯 | 句   0 名   0 短   5 | BetrayalChoices.Text
 
 === 總計未對接句子型欄位的可譯句數合計 ===
-未對接欄位的「句子」可譯數合計約 106709
+未對接欄位的「句子」可譯數合計約 106777
 ```
